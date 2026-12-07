@@ -35,6 +35,10 @@ are follow-up tickets. No real policy files or staff data may be added until tho
 controls are implemented. The demo's status filter is not an authorization system.
 Search currently matches metadata only; it does not extract text from PDF or Word files.
 
+Private file upload/download (#7) has its rules and tests in place but is not
+connected to the app yet. See [the library files README](src/features/library/files/README.md)
+for what remains.
+
 ### Structure
 
 | Path | Purpose |
@@ -45,6 +49,7 @@ Search currently matches metadata only; it does not extract text from PDF or Wor
 | `src/features/library/repository.ts` | Server-only adapter selection |
 | `src/features/library/demo-repository.ts` | Sample lookup and filtering |
 | `src/features/library/demo-data.ts` | Synthetic fixtures |
+| `src/features/library/files/` | File upload/download rules (#7), not yet wired |
 | `tests/library.test.ts` | Visibility and filtering behavior |
 | `docs/architecture.md` | Boundaries and planned integration |
 | `docs/backlog.md` | Prioritized implementation tickets |
