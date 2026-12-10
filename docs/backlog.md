@@ -8,6 +8,8 @@ Start with #1 (agree the scope) and #2 (adopt the starter), then #3 (backend set
 
 Ticket key: `scope`
 
+See the [MVP scope proposal and pilot acceptance scenarios](mvp-scope.md).
+
 ### Goal
 Confirm the first release of the centralized SOP and policy library before implementing client-specific behavior.
 
