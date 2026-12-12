@@ -19,9 +19,16 @@ describe("declared upload validation", () => {
     });
   });
 
-  it("accepts a DOCX whose browser type is unknown", () => {
+  it("allows only PDFs under the proposed MVP policy", () => {
+    expect(validateDeclaredUpload({ fileName: "plan.docx", mimeType: DOCX_FORMAT.mimeType, sizeBytes: 10 }))
+      .toEqual({ ok: false, error: "unsupported_type" });
+  });
+
+  it("accepts a file whose browser type is unknown when its format is enabled", () => {
+    const withDocx = { formats: [PDF_FORMAT, DOCX_FORMAT], maxBytes: MAX_FILE_BYTES };
     for (const mimeType of ["", "application/octet-stream"]) {
-      const result = validateDeclaredUpload({ fileName: "plan.docx", mimeType, sizeBytes: 10 });
+      expect(validateDeclaredUpload({ ...pdf, mimeType }).ok).toBe(true);
+      const result = validateDeclaredUpload({ fileName: "plan.docx", mimeType, sizeBytes: 10 }, withDocx);
       expect(result.ok && result.value.format).toBe(DOCX_FORMAT);
     }
   });

@@ -26,8 +26,8 @@ describe("file error messages", () => {
   });
 
   it("states the current allowed formats and size limit", () => {
-    expect(describeFileError("unsupported_type").message).toBe("Only PDF or Word document (.docx) files can be uploaded.");
-    expect(describeFileError("file_too_large").message).toBe("Files must be 25 MB or smaller.");
+    expect(describeFileError("unsupported_type").message).toBe("Only PDF files can be uploaded.");
+    expect(describeFileError("file_too_large").message).toBe("Files must be 10 MB or smaller.");
     expect(describeFileError("file_too_large", { formats: [PDF_FORMAT], maxBytes: 1.5 * 1024 * 1024 }).message)
       .toBe("Files must be 1.5 MB or smaller.");
   });

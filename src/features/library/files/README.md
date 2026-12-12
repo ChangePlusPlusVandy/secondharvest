@@ -27,7 +27,7 @@ Those depend on other tickets that aren't finished (see below).
    looks acceptable (right type, not too big). The server then gives the browser a
    one-time pass to upload the file **straight into private storage**.
 2. **Checking.** After the upload, the server looks at the stored file again:
-   is it the size we were told, and is it really a PDF (or Word file), not
+   is it the size we were told, and is it really a PDF, not
    something renamed to look like one? Only then is it attached to the library
    entry.
 3. **If something fails**, the file is never attached, so no one sees a broken
@@ -36,8 +36,9 @@ Those depend on other tickets that aren't finished (see below).
 4. **Opening a file.** When someone clicks a file, the server checks they're
    allowed, then gives them a link that **only works for 60 seconds**. Old or
    shared links stop working quickly.
-5. **Preview or download.** PDFs can be shown in the browser. Everything else
-   (like Word files) downloads instead.
+5. **Preview or download.** PDFs can be shown in the browser, with a download
+   button too. If other file types are allowed later and the browser can't
+   safely show them (like Word files), they'll download instead.
 
 Files are stored under made-up names (like `entries/<entry>/<random id>`), so a
 file's real name can't be used to guess or tamper with where it's stored. The
@@ -47,11 +48,16 @@ real name is kept separately just for display.
 
 ### 1. Decisions from the client (issue #1)
 
-These are currently **placeholders** in `formats.ts`:
+`formats.ts` follows the team's proposal in [`docs/mvp-scope.md`](https://github.com/ChangePlusPlusVandy/secondharvest/pull/14)
+(PR #14), which the client **hasn't approved yet**:
 
-- [ ] **Which file types are allowed?** (We assumed PDF and Word `.docx`.)
-- [ ] **What's the biggest file allowed?** (We assumed 25 MB.)
-- [ ] **Who can upload, and who can read?** All staff, or only certain departments?
+- [ ] **Which file types are allowed?** (Proposed: PDF only. Word `.docx` support
+  is written but switched off, so it can be turned on if the client needs it.)
+- [ ] **What's the biggest file allowed?** (Proposed: 10 MB per file.)
+- [ ] **Who can upload, and who can read?** (Proposed: department editors upload;
+  staff read only in departments they're allowed to see. The team also needs to
+  agree on role names: the scope proposal uses reader/editor/publisher, while
+  the sign-in branch for #5/#6 uses reader/editor/admin.)
 - [ ] **Can readers see files on draft (unpublished) entries?** (We assumed no.)
 - [ ] **One file per entry, or several?** And how do new versions work? (This
   overlaps issue #9.)

@@ -1,10 +1,10 @@
 /**
  * Which files may be uploaded, and how large they may be.
  *
- * PLACEHOLDER VALUES: the real list and limit must be agreed with the client in
- * issue #1. PDF/DOCX and 25 MB are working assumptions so the rest of the flow
- * can be built and tested. Changing them should only require editing this file
- * (plus the matching Supabase bucket settings once that exists).
+ * PROPOSED VALUES, NOT YET CLIENT-APPROVED: PDF only, up to 10 MiB, matching
+ * the team's MVP scope proposal (docs/mvp-scope.md, PR #14, issue #1). The
+ * client may still change both. Changing them should only require editing this
+ * file (plus the matching Supabase bucket settings once that exists).
  */
 
 export interface AllowedFormat {
@@ -38,6 +38,11 @@ export const PDF_FORMAT: AllowedFormat = {
   previewable: true,
 };
 
+/**
+ * Defined but NOT enabled: the proposal asks the client whether DOCX is needed.
+ * To allow it, add it to `defaultFilePolicy.formats`. Tests use it to cover the
+ * download-only path for formats without a safe browser preview.
+ */
 export const DOCX_FORMAT: AllowedFormat = {
   id: "docx",
   label: "Word document (.docx)",
@@ -49,10 +54,11 @@ export const DOCX_FORMAT: AllowedFormat = {
   previewable: false,
 };
 
-export const MAX_FILE_BYTES = 25 * 1024 * 1024;
+/** 10 MiB (10 × 1024 × 1024 bytes), shown to users as "10 MB". */
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 export const defaultFilePolicy: FilePolicy = {
-  formats: [PDF_FORMAT, DOCX_FORMAT],
+  formats: [PDF_FORMAT],
   maxBytes: MAX_FILE_BYTES,
 };
 

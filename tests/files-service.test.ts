@@ -67,10 +67,8 @@ describe("authorized upload", () => {
   });
 
   it("uses the allowlisted content type even when the browser sent none", async () => {
-    const ticket = await service.beginUpload(editor, "sample-procedure", {
-      fileName: "plan.docx", mimeType: "", sizeBytes: DOCX_BYTES.length,
-    });
-    expect(ticket.ok && ticket.value.contentType).toBe(DOCX_FORMAT.mimeType);
+    const ticket = await service.beginUpload(editor, "sample-procedure", { ...declaredPdf, mimeType: "" });
+    expect(ticket.ok && ticket.value.contentType).toBe(PDF_FORMAT.mimeType);
   });
 
   it("treats a repeated finalize as success", async () => {
@@ -235,6 +233,11 @@ describe("viewing and downloading", () => {
   });
 
   it("falls back to a named download for formats without a preview", async () => {
+    // DOCX is not enabled by default; enable it here to exercise the download-only path.
+    service = createFileService({
+      entries: access, authorizer: access, metadata, storage, clock, ids: new SequentialIds(),
+      policy: { formats: [PDF_FORMAT, DOCX_FORMAT], maxBytes: MAX_FILE_BYTES },
+    });
     await uploadFile(DOCX_BYTES, { fileName: "Plan.docx", mimeType: "", sizeBytes: DOCX_BYTES.length }, DOCX_FORMAT.mimeType);
     const link = await service.resolveFileAccess(reader, "sample-procedure", "inline");
 
